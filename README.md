@@ -13,19 +13,19 @@ Enterprise-style big-box retail network built and live-verified in Cisco Packet 
 ## Screenshots
 
 ### 1. Main Topology
-[Images/Mega%20Mall%20Main%20Topology.png]
+![Screenshot](Images/Mega%20Mall%20Main%20Topology.png)
 
 ### 2. Dual-WAN R1/R2 HA Failover Topology
-[Images/Failover%20R1-R2.png]
+![Screenshot](Images/Failover%20R1-R2.png)
 
 ### 3. Before Failover (R1 Active)
-[Images/Before%20Failover.png]
+![Screenshot](Images/Before%20Failover.png)
 
 ### 4. After Failover (R2 Active on LTE)
-[Images/After%20Failover.png]
+![Screenshot](Images/After%20Failover.png)
 
 ### 5. Verification Matrix
-[Images/Verification.png]
+![Screenshot](Images/Verification.png)
 
 ## Repository Contents
 

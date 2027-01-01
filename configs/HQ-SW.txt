@@ -1,0 +1,28 @@
+! KCL BIG-BOX RETAIL ANCHOR STORE - PT 9.2.0 - PURE ASCII - NO PASSWORDS
+! ===== TARGET DEVICE: HQ-SW (Catalyst 2960-24TT) - simulated Corporate HQ / Internet segment =====
+enable
+configure terminal
+hostname HQ-SW
+no ip domain-lookup
+no ip http server
+interface FastEthernet0/1
+ description TO-ISP-CORE-Gi0/2
+ no shutdown
+exit
+interface FastEthernet0/2
+ description HQ-SRV-01
+ no shutdown
+exit
+interface FastEthernet0/3
+ description INET-WEB-01
+ no shutdown
+exit
+line con 0
+ no login
+exit
+line vty 0 15
+ no login
+ transport input none
+exit
+end
+write memory

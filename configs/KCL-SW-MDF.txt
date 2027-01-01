@@ -1,0 +1,245 @@
+! KCL BIG-BOX RETAIL ANCHOR STORE - PT 9.2.0 - PURE ASCII - NO PASSWORDS
+
+! ===== TARGET DEVICE: KCL-SW-MDF (Catalyst 2960-24TT) - paste at privileged EXEC =====
+enable
+configure terminal
+hostname KCL-SW-MDF
+no ip domain-lookup
+service timestamps log datetime msec
+no ip http server
+spanning-tree mode rapid-pvst
+spanning-tree vlan 10,20,30,40,50,60,70,99 priority 4096
+vlan 10
+ name POS-PCI
+vlan 20
+ name OFFICE
+vlan 30
+ name VAULT
+vlan 40
+ name SECURITY
+vlan 50
+ name PHARM-HIPAA
+vlan 60
+ name IOT-OT
+vlan 70
+ name GUEST
+vlan 99
+ name MGMT
+vlan 999
+ name BLACKHOLE
+exit
+interface Vlan99
+ description MGMT-SVI-KCL-SW-MDF
+ ip address 10.10.99.21 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 10.10.99.254
+ntp server 10.10.99.10
+logging host 10.10.99.10
+logging trap informational
+logging on
+line con 0
+ no login
+ logging synchronous
+exit
+line vty 0 15
+ no login
+ transport input none
+exit
+interface FastEthernet0/1
+ description TRUNK-TO-KCL-SW-FRONT-Gi0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,40,70,99
+ no shutdown
+exit
+interface FastEthernet0/2
+ description TRUNK-TO-KCL-SW-OPS-Gi0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 30,99
+ no shutdown
+exit
+interface FastEthernet0/3
+ description TRUNK-TO-KCL-SW-AP-Gi0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 40,99
+ no shutdown
+exit
+interface FastEthernet0/4
+ description TRUNK-TO-KCL-SW-PHARM-Gi0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 40,50,99
+ no shutdown
+exit
+interface FastEthernet0/5
+ description TRUNK-TO-KCL-SW-BACK-Gi0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 40,60,99
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ description TRUNK-TO-KCL-R1-Gi0/0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99
+ no shutdown
+exit
+interface GigabitEthernet0/2
+ description TRUNK-TO-KCL-R2-Gi0/0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,30,40,50,60,70,99
+ no shutdown
+exit
+interface FastEthernet0/6
+ description ACCESS-MGMT-SRV-01-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/7
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/8
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/9
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/10
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/11
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/12
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/13
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/14
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/15
+ description SPARE-SPARE-MGMT-VLAN99
+ switchport mode access
+ switchport access vlan 99
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+! --- Unused ports: BLACKHOLE. First run: show interfaces status ; show cdp neighbors ---
+interface FastEthernet0/16
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/17
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/18
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/19
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/20
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/21
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/22
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/23
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/24
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+end
+write memory

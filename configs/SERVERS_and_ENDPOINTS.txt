@@ -1,0 +1,31 @@
+! KCL BIG-BOX RETAIL ANCHOR STORE - PT 9.2.0 - PURE ASCII - NO PASSWORDS
+PT servers/PCs are configured in the GUI (Desktop > IP Configuration, Services tab). Exact values:
+
+=== TARGET DEVICE: MGMT-SRV-01 (Server-PT) - Switch KCL-SW-MDF Fa0/6, VLAN 99 ===
+IP 10.10.99.10  mask 255.255.255.0  gw 10.10.99.254  DNS 10.10.99.10
+Services ON: DHCP, DNS, NTP, SYSLOG.   Services OFF: HTTP, HTTPS, FTP, EMAIL, TFTP, IoT.
+DHCP (Service ON). One pool per VLAN (delete default serverPool first):
+  Pool POS-PCI: default-gw 10.10.10.254 | dns 10.10.99.10 | start 10.10.10.50 | mask 255.255.255.0 | max users 150 | TFTP(option150) 0.0.0.0
+  Pool OFFICE: default-gw 10.10.20.254 | dns 10.10.99.10 | start 10.10.20.50 | mask 255.255.255.0 | max users 150 | TFTP(option150) 10.10.99.1
+  Pool VAULT: default-gw 10.10.30.254 | dns 10.10.99.10 | start 10.10.30.50 | mask 255.255.255.0 | max users 150 | TFTP(option150) 10.10.99.1
+  Pool SECURITY: default-gw 10.10.40.254 | dns 10.10.99.10 | start 10.10.40.50 | mask 255.255.255.0 | max users 150 | TFTP(option150) 10.10.99.1
+  Pool PHARM-HIPAA: default-gw 10.10.50.254 | dns 10.10.99.10 | start 10.10.50.50 | mask 255.255.255.0 | max users 150 | TFTP(option150) 10.10.99.1
+  Pool IOT-OT: default-gw 10.10.60.254 | dns 10.10.99.10 | start 10.10.60.50 | mask 255.255.255.0 | max users 150 | TFTP(option150) 0.0.0.0
+  Pool GUEST: default-gw 10.10.70.254 | dns 192.0.2.20 | start 10.10.70.50 | mask 255.255.255.0 | max users 150 | TFTP(option150) 0.0.0.0
+  VLAN 99 is not served (all VLAN 99 hosts are static).
+DNS records (A): mgmt-srv-01.kcl.local 10.10.99.10 | ap-nvr-01.kcl.local 10.10.40.10 | hq-srv-01.kcl.local 192.0.2.10
+NTP: ON. SYSLOG: ON (collects from 2 routers + 6 switches).
+Wireless0/Bluetooth: server is wired only -- verify no wireless module is installed.
+Jump function: console cable from a PC (RS-232 > Console) to a device; no telnet/ssh/vty is enabled by design.
+
+=== TARGET DEVICE: AP-NVR-01 (Server-PT) - KCL-SW-AP Fa0/1, VLAN 40 ===
+IP 10.10.40.10 mask 255.255.255.0 gw 10.10.40.254 DNS 10.10.99.10. All services OFF. No wireless module.
+
+=== TARGET DEVICE: HQ-SRV-01 (Server-PT) - HQ-SW Fa0/2 ===
+IP 192.0.2.10 mask 255.255.255.0 gw 192.0.2.1. HTTP/HTTPS service ON (simulated HQ/payment endpoint).
+
+=== TARGET DEVICE: INET-WEB-01 (Server-PT) - HQ-SW Fa0/3 ===
+IP 192.0.2.20 mask 255.255.255.0 gw 192.0.2.1. DNS ON (guest resolver), HTTP ON (internet test page).
+
+=== All other endpoints (PCs, POS, SCO, printers, phones, cameras, sensors, scanners): DHCP ===
+Phones (7960): option 150 = 10.10.99.1; auto-register to CME on KCL-R1 as 1001 (CS), 1002 (VAULT), 1003 (AP), 1004 (PHARM).

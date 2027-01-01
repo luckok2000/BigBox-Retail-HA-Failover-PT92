@@ -1,0 +1,31 @@
+! KCL BIG-BOX RETAIL ANCHOR STORE - PT 9.2.0 - PURE ASCII - NO PASSWORDS
+! ===== TARGET DEVICE: ISP-CORE (Cisco 2911) - simulated ISP; Primary Fiber (Gi0/0) + Backup LTE (Gi0/1) circuits =====
+enable
+configure terminal
+hostname ISP-CORE
+no ip domain-lookup
+no ip http server
+interface GigabitEthernet0/0
+ description FIBER-CIRCUIT-TO-KCL-R1-Gi0/0/0
+ ip address 203.0.113.1 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/1
+ description LTE-CIRCUIT-TO-KCL-R2-Gi0/0/0
+ ip address 198.51.100.1 255.255.255.252
+ no shutdown
+exit
+interface GigabitEthernet0/2
+ description TO-HQ-SW-Fa0/1
+ ip address 192.0.2.1 255.255.255.0
+ no shutdown
+exit
+line con 0
+ no login
+exit
+line vty 0 4
+ no login
+ transport input none
+exit
+end
+write memory

@@ -1,0 +1,302 @@
+! KCL BIG-BOX RETAIL ANCHOR STORE - PT 9.2.0 - PURE ASCII - NO PASSWORDS
+
+! ===== TARGET DEVICE: KCL-SW-FRONT (Catalyst 2960-24TT) - paste at privileged EXEC =====
+enable
+configure terminal
+hostname KCL-SW-FRONT
+no ip domain-lookup
+service timestamps log datetime msec
+no ip http server
+spanning-tree mode rapid-pvst
+vlan 10
+ name POS-PCI
+vlan 20
+ name OFFICE
+vlan 30
+ name VAULT
+vlan 40
+ name SECURITY
+vlan 50
+ name PHARM-HIPAA
+vlan 60
+ name IOT-OT
+vlan 70
+ name GUEST
+vlan 99
+ name MGMT
+vlan 999
+ name BLACKHOLE
+exit
+interface Vlan99
+ description MGMT-SVI-KCL-SW-FRONT
+ ip address 10.10.99.22 255.255.255.0
+ no shutdown
+exit
+ip default-gateway 10.10.99.254
+ntp server 10.10.99.10
+logging host 10.10.99.10
+logging trap informational
+logging on
+line con 0
+ no login
+ logging synchronous
+exit
+line vty 0 15
+ no login
+ transport input none
+exit
+interface GigabitEthernet0/1
+ description TRUNK-UPLINK-TO-KCL-SW-MDF-Fa0/1
+ switchport mode trunk
+ switchport nonegotiate
+ switchport trunk native vlan 999
+ switchport trunk allowed vlan 10,20,40,70,99
+ no shutdown
+exit
+interface GigabitEthernet0/2
+ description SPARE-GI-UPLINK-2
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/1
+ description ACCESS-POS-REG-01-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/2
+ description ACCESS-POS-REG-02-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/3
+ description ACCESS-POS-REG-03-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/4
+ description SPARE-SPARE-POS-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/5
+ description SPARE-SPARE-POS-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/6
+ description ACCESS-SCO-01-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/7
+ description ACCESS-SCO-02-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/8
+ description ACCESS-SCO-03-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/9
+ description ACCESS-POS-AP-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/10
+ description SPARE-SPARE-SCO-VLAN10
+ switchport mode access
+ switchport access vlan 10
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/11
+ description ACCESS-CS-PHONE-01 (+CS-PC-01 via phone PC port)-VLAN20
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 2
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/12
+ description ACCESS-CS-PRN-01 receipt-office printer-VLAN20
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/13
+ description ACCESS-CS-PC-02-VLAN20
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/14
+ description ACCESS-FEM-PC-01 front-end manager-VLAN20
+ switchport mode access
+ switchport access vlan 20
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/15
+ description SPARE-SPARE-CS-VLAN20
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/16
+ description ACCESS-CAM-ENTRANCE-01-VLAN40
+ switchport mode access
+ switchport access vlan 40
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/17
+ description ACCESS-CAM-EXIT-01-VLAN40
+ switchport mode access
+ switchport access vlan 40
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/18
+ description ACCESS-CAM-REGISTERS-01-VLAN40
+ switchport mode access
+ switchport access vlan 40
+ switchport port-security
+ switchport port-security maximum 1
+ switchport port-security mac-address sticky
+ switchport port-security violation restrict
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+interface FastEthernet0/19
+ description SPARE-SPARE-CAM-VLAN40
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/20
+ description SPARE-SPARE-CAM-VLAN40
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ shutdown
+exit
+interface FastEthernet0/21
+ description ACCESS-GUEST-AP-VLAN70
+ switchport mode access
+ switchport access vlan 70
+ spanning-tree portfast
+ spanning-tree bpduguard enable
+ no shutdown
+exit
+! --- Unused ports: BLACKHOLE. First run: show interfaces status ; show cdp neighbors ---
+interface FastEthernet0/22
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/23
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+interface FastEthernet0/24
+ description BLACKHOLE-UNUSED-VLAN999
+ switchport mode access
+ switchport access vlan 999
+ shutdown
+exit
+end
+write memory

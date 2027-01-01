@@ -1,0 +1,231 @@
+! KCL BIG-BOX RETAIL ANCHOR STORE - PT 9.2.0 - PURE ASCII - NO PASSWORDS
+
+! ===== TARGET DEVICE: KCL-R2-HA-CORE (ISR4331) - paste at privileged EXEC =====
+enable
+configure terminal
+hostname KCL-R2-HA-CORE
+no ip domain-lookup
+service timestamps log datetime msec
+no ip http server
+ntp server 10.10.99.10
+logging host 10.10.99.10
+logging trap informational
+logging on
+no ip access-list extended ACL-VLAN10-IN
+ip access-list extended ACL-VLAN10-IN
+ 5 permit udp any host 224.0.0.2 eq 1985
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.10.0 0.0.0.255 host 10.10.99.10 eq domain
+ 30 permit udp 10.10.10.0 0.0.0.255 host 10.10.99.10 eq ntp
+ 40 permit udp 10.10.10.0 0.0.0.255 host 10.10.99.10 eq syslog
+ 50 permit icmp 10.10.10.0 0.0.0.255 10.10.99.0 0.0.0.255 echo-reply
+ 60 permit tcp 10.10.10.0 0.0.0.255 host 192.0.2.10 eq 443
+ 70 permit icmp 10.10.10.0 0.0.0.255 host 192.0.2.10 echo
+ 80 deny ip any any
+exit
+no ip access-list extended ACL-VLAN20-IN
+ip access-list extended ACL-VLAN20-IN
+ 5 permit udp any host 224.0.0.2 eq 1985
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.20.0 0.0.0.255 host 10.10.99.10 eq domain
+ 30 permit udp 10.10.20.0 0.0.0.255 host 10.10.99.10 eq ntp
+ 40 permit udp 10.10.20.0 0.0.0.255 host 10.10.99.10 eq syslog
+ 50 permit icmp 10.10.20.0 0.0.0.255 10.10.99.0 0.0.0.255 echo-reply
+ 60 permit tcp 10.10.20.0 0.0.0.255 host 10.10.99.1 eq 2000
+ 70 permit udp 10.10.20.0 0.0.0.255 host 10.10.99.1 eq tftp
+ 80 permit udp 10.10.20.0 0.0.0.255 10.10.40.0 0.0.0.255 range 16384 32767
+ 90 deny ip 10.10.20.0 0.0.0.255 10.10.0.0 0.0.255.255
+ 100 permit ip 10.10.20.0 0.0.0.255 any
+exit
+no ip access-list extended ACL-VLAN30-IN
+ip access-list extended ACL-VLAN30-IN
+ 5 permit udp any host 224.0.0.2 eq 1985
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.30.0 0.0.0.255 host 10.10.99.10 eq domain
+ 30 permit udp 10.10.30.0 0.0.0.255 host 10.10.99.10 eq ntp
+ 40 permit udp 10.10.30.0 0.0.0.255 host 10.10.99.10 eq syslog
+ 50 permit icmp 10.10.30.0 0.0.0.255 10.10.99.0 0.0.0.255 echo-reply
+ 60 permit tcp 10.10.30.0 0.0.0.255 host 10.10.99.1 eq 2000
+ 70 permit udp 10.10.30.0 0.0.0.255 host 10.10.99.1 eq tftp
+ 80 permit tcp 10.10.30.0 0.0.0.255 host 10.10.40.10 established
+ 90 permit udp 10.10.30.0 0.0.0.255 host 10.10.40.10 eq 5004
+ 100 permit udp 10.10.30.0 0.0.0.255 10.10.40.0 0.0.0.255 range 16384 32767
+ 110 permit icmp 10.10.30.0 0.0.0.255 10.10.40.0 0.0.0.255 echo-reply
+ 120 deny ip any any
+exit
+no ip access-list extended ACL-VLAN40-IN
+ip access-list extended ACL-VLAN40-IN
+ 5 permit udp any host 224.0.0.2 eq 1985
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.40.0 0.0.0.255 host 10.10.99.10 eq domain
+ 30 permit udp 10.10.40.0 0.0.0.255 host 10.10.99.10 eq ntp
+ 40 permit udp 10.10.40.0 0.0.0.255 host 10.10.99.10 eq syslog
+ 50 permit icmp 10.10.40.0 0.0.0.255 10.10.99.0 0.0.0.255 echo-reply
+ 60 permit tcp 10.10.40.0 0.0.0.255 host 10.10.99.1 eq 2000
+ 70 permit udp 10.10.40.0 0.0.0.255 host 10.10.99.1 eq tftp
+ 80 permit tcp host 10.10.40.10 10.10.30.0 0.0.0.255 eq 554
+ 90 permit udp 10.10.40.0 0.0.0.255 10.10.30.0 0.0.0.255 range 16384 32767
+ 100 permit udp 10.10.40.0 0.0.0.255 10.10.50.0 0.0.0.255 range 16384 32767
+ 110 permit udp 10.10.40.0 0.0.0.255 10.10.20.0 0.0.0.255 range 16384 32767
+ 120 permit tcp 10.10.40.0 0.0.0.255 host 192.0.2.10 eq 443
+ 130 permit icmp 10.10.40.0 0.0.0.255 10.10.60.0 0.0.0.255 echo
+ 140 permit icmp 10.10.40.0 0.0.0.255 10.10.30.0 0.0.0.255 echo
+ 150 deny ip any any
+exit
+no ip access-list extended ACL-VLAN50-IN
+ip access-list extended ACL-VLAN50-IN
+ 5 permit udp any host 224.0.0.2 eq 1985
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.50.0 0.0.0.255 host 10.10.99.10 eq domain
+ 30 permit udp 10.10.50.0 0.0.0.255 host 10.10.99.10 eq ntp
+ 40 permit udp 10.10.50.0 0.0.0.255 host 10.10.99.10 eq syslog
+ 50 permit icmp 10.10.50.0 0.0.0.255 10.10.99.0 0.0.0.255 echo-reply
+ 60 permit tcp 10.10.50.0 0.0.0.255 host 10.10.99.1 eq 2000
+ 70 permit udp 10.10.50.0 0.0.0.255 host 10.10.99.1 eq tftp
+ 80 permit tcp 10.10.50.0 0.0.0.255 host 192.0.2.10 eq 443
+ 90 permit udp 10.10.50.0 0.0.0.255 10.10.40.0 0.0.0.255 range 16384 32767
+ 100 deny ip any any
+exit
+no ip access-list extended ACL-VLAN60-IN
+ip access-list extended ACL-VLAN60-IN
+ 5 permit udp any host 224.0.0.2 eq 1985
+ 10 permit udp any any eq bootps
+ 20 permit udp 10.10.60.0 0.0.0.255 host 10.10.99.10 eq domain
+ 30 permit udp 10.10.60.0 0.0.0.255 host 10.10.99.10 eq ntp
+ 40 permit udp 10.10.60.0 0.0.0.255 host 10.10.99.10 eq syslog
+ 50 permit icmp 10.10.60.0 0.0.0.255 10.10.99.0 0.0.0.255 echo-reply
+ 60 permit icmp 10.10.60.0 0.0.0.255 10.10.40.0 0.0.0.255 echo-reply
+ 70 deny ip any any
+exit
+no ip access-list extended ACL-VLAN70-IN
+ip access-list extended ACL-VLAN70-IN
+ 5 permit udp any host 224.0.0.2 eq 1985
+ 10 permit udp any any eq bootps
+ 20 deny ip 10.10.70.0 0.0.0.255 10.0.0.0 0.255.255.255
+ 30 deny ip 10.10.70.0 0.0.0.255 172.16.0.0 0.15.255.255
+ 40 deny ip 10.10.70.0 0.0.0.255 192.168.0.0 0.0.255.255
+ 50 deny ip 10.10.70.0 0.0.0.255 host 192.0.2.10
+ 60 permit ip 10.10.70.0 0.0.0.255 any
+exit
+no ip access-list extended ACL-VLAN99-IN
+ip access-list extended ACL-VLAN99-IN
+ 5 permit udp any host 224.0.0.2 eq 1985
+ 10 permit udp any any eq bootps
+ 20 permit udp host 10.10.99.10 any eq domain
+ 30 permit udp host 10.10.99.10 any eq ntp
+ 40 permit tcp 10.10.99.0 0.0.0.255 any established
+ 50 permit icmp 10.10.99.0 0.0.0.255 any
+ 60 deny ip any any
+exit
+no access-list 1
+access-list 1 permit 10.10.0.0 0.0.255.255
+interface GigabitEthernet0/0/0
+ description WAN-BACKUP-LTE-TO-ISP-CORE-Gi0/1
+ ip address 198.51.100.2 255.255.255.252
+ ip nat outside
+ no shutdown
+exit
+interface GigabitEthernet0/0/1
+ description LAN-TRUNK-TO-KCL-SW-MDF-Gi0/2
+ no ip address
+ no shutdown
+exit
+interface GigabitEthernet0/0/1.10
+ description GW-VLAN10-POS-PCI
+ encapsulation dot1Q 10
+ ip address 10.10.10.2 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip access-group ACL-VLAN10-IN in
+ ip nat inside
+ standby 10 ip 10.10.10.254
+ standby 10 priority 90
+ standby 10 preempt
+exit
+interface GigabitEthernet0/0/1.20
+ description GW-VLAN20-OFFICE
+ encapsulation dot1Q 20
+ ip address 10.10.20.2 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip access-group ACL-VLAN20-IN in
+ ip nat inside
+ standby 20 ip 10.10.20.254
+ standby 20 priority 90
+ standby 20 preempt
+exit
+interface GigabitEthernet0/0/1.30
+ description GW-VLAN30-VAULT
+ encapsulation dot1Q 30
+ ip address 10.10.30.2 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip access-group ACL-VLAN30-IN in
+ ip nat inside
+ standby 30 ip 10.10.30.254
+ standby 30 priority 90
+ standby 30 preempt
+exit
+interface GigabitEthernet0/0/1.40
+ description GW-VLAN40-SECURITY
+ encapsulation dot1Q 40
+ ip address 10.10.40.2 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip access-group ACL-VLAN40-IN in
+ ip nat inside
+ standby 40 ip 10.10.40.254
+ standby 40 priority 90
+ standby 40 preempt
+exit
+interface GigabitEthernet0/0/1.50
+ description GW-VLAN50-PHARM-HIPAA
+ encapsulation dot1Q 50
+ ip address 10.10.50.2 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip access-group ACL-VLAN50-IN in
+ ip nat inside
+ standby 50 ip 10.10.50.254
+ standby 50 priority 90
+ standby 50 preempt
+exit
+interface GigabitEthernet0/0/1.60
+ description GW-VLAN60-IOT-OT
+ encapsulation dot1Q 60
+ ip address 10.10.60.2 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip access-group ACL-VLAN60-IN in
+ ip nat inside
+ standby 60 ip 10.10.60.254
+ standby 60 priority 90
+ standby 60 preempt
+exit
+interface GigabitEthernet0/0/1.70
+ description GW-VLAN70-GUEST
+ encapsulation dot1Q 70
+ ip address 10.10.70.2 255.255.255.0
+ ip helper-address 10.10.99.10
+ ip access-group ACL-VLAN70-IN in
+ ip nat inside
+ standby 70 ip 10.10.70.254
+ standby 70 priority 90
+ standby 70 preempt
+exit
+interface GigabitEthernet0/0/1.99
+ description GW-VLAN99-MGMT
+ encapsulation dot1Q 99
+ ip address 10.10.99.2 255.255.255.0
+ ip access-group ACL-VLAN99-IN in
+ ip nat inside
+ standby 99 ip 10.10.99.254
+ standby 99 priority 90
+ standby 99 preempt
+exit
+ip nat inside source list 1 interface GigabitEthernet0/0/0 overload
+ip route 0.0.0.0 0.0.0.0 198.51.100.1 10
+line con 0
+ no login
+ logging synchronous
+exit
+line vty 0 15
+ no login
+ transport input none
+exit
+end
+write memory

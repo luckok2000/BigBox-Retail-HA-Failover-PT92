@@ -37,7 +37,7 @@ Enterprise-style big-box retail network built and live-verified in Cisco Packet 
 
 ## Phase 2: IT/OT Zero Trust & High-Availability Fire/CCTV
 
-[Images/daves-mega-mart-phase2-ha-fire-cctv.png]
+![Dave's Mega Mart Phase 2 HA Fire and CCTV Topology](Images/daves-mega-mart-phase2-ha-fire-cctv.png)
 
 - Redundant fire switch pair on VLAN 60 (`KCL-SW-FIRE` and `KCL-SW-FIRE-2`, 24 devices split 12 and 12)
 - 1000 Mbps Gig0/2 inter-switch link on VLAN 60 with dual uplinks to `KCL-SW-MDF` (`Fa0/24` and `Fa0/23`)

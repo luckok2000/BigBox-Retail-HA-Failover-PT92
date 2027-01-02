@@ -34,3 +34,13 @@ Enterprise-style big-box retail network built and live-verified in Cisco Packet 
 - `docs/` - Inventory, design specs, PT 9.2.0 build notes, and Phase 4 closeout checklist.
 - `tools/gen.py` - Python generator script for recreating documentation and config packs.
 - `Images/` - Curated topology, failover proof, and verification screenshots.
+
+## Phase 2: IT/OT Zero Trust & High-Availability Fire/CCTV
+
+[Images/daves-mega-mart-phase2-ha-fire-cctv.png]
+
+- Redundant fire switch pair on VLAN 60 (`KCL-SW-FIRE` and `KCL-SW-FIRE-2`, 24 devices split 12 and 12)
+- 1000 Mbps Gig0/2 inter-switch link on VLAN 60 with dual uplinks to `KCL-SW-MDF` (`Fa0/24` and `Fa0/23`)
+- Unused ports hardened (shut down into VLAN 999 `UNUSED-BLACKHOLE`)
+- Dual-AP OT wireless symmetry (`IOT-OT-AP` Ch 6, `IOT-OT-AP-2` Ch 1) and perimeter CCTV on VLAN 40 (`KCL-SW-AP` `Fa0/8-16`)
+- Live STP catch resolved on `KCL-SW-AP` `Fa0/6` (`BKN* *TYPE_Inc` triggered by IP phone BPDUs hitting `bpduguard`)
